@@ -202,7 +202,7 @@ td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:t
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MC={Chest:'#e4572e',Back:'#2f6fdf',Shoulders:'#9b51e0',Biceps:'#d99a00',Triceps:'#d63384',Forearms:'#8d6e63',Core:'#00a19a',Quads:'#2e9e44',Hamstrings:'#6a8f00',Glutes:'#ec5f95',Calves:'#5c7cfa'};
+const MC={Chest:'#e4572e',Back:'#2f6fdf',Shoulders:'#9b51e0',Biceps:'#d99a00',Triceps:'#d63384',Forearms:'#8d6e63',Core:'#00a19a',Quads:'#2e9e44',Hamstrings:'#6a8f00',Glutes:'#ec5f95',Adductors:'#5e35b1',Calves:'#5c7cfa'};
 const MUS=Object.keys(MC);
 const EQ=['Barbell','Dumbbells','Machine','Cable','Bodyweight','Kettlebell','EZ bar','Trap bar','Band','Other'];
 const RAW=[
@@ -226,7 +226,7 @@ const RAW=[
 ['step-up','Step-up','Dumbbells','Quads,Glutes','Hamstrings','lunge,bss'],
 ['leg-ext','Leg extension','Machine','Quads','','goblet,bss,leg-press'],
 ['deadlift','Deadlift','Barbell','Hamstrings,Glutes,Back','Quads,Forearms,Core','sumo,trap-dl,rdl,db-rdl'],
-['sumo','Sumo deadlift','Barbell','Glutes,Quads,Hamstrings','Back,Forearms,Core','deadlift,trap-dl,rdl,goblet'],
+['sumo','Sumo deadlift','Barbell','Glutes,Quads,Hamstrings','Adductors,Back,Forearms,Core','deadlift,trap-dl,rdl,goblet'],
 ['trap-dl','Trap bar deadlift','Trap bar','Quads,Glutes,Hamstrings','Back,Forearms','deadlift,sumo,rdl,leg-press'],
 ['rdl','Romanian deadlift','Barbell','Hamstrings,Glutes','Back,Forearms','db-rdl,leg-curl,hip-thrust'],
 ['db-rdl','Dumbbell Romanian deadlift','Dumbbells','Hamstrings,Glutes','Back,Forearms','rdl,leg-curl,glute-bridge'],
@@ -250,7 +250,8 @@ const RAW=[
 ['chest-row','Chest-supported row','Machine','Back','Biceps,Shoulders','cable-row,db-row'],
 ['shrug','Dumbbell shrug','Dumbbells','Back','Forearms','farmer'],
 ['ohp','Overhead press','Barbell','Shoulders','Triceps,Core','db-press,machine-press,arnold'],
-['db-press','Seated dumbbell press','Dumbbells','Shoulders','Triceps','ohp,machine-press,arnold'],
+['db-press','Seated dumbbell shoulder press','Dumbbells','Shoulders','Triceps','standing-db-press,ohp,machine-press,arnold'],
+['standing-db-press','Standing dumbbell shoulder press','Dumbbells','Shoulders','Triceps,Core','db-press,ohp,arnold'],
 ['machine-press','Shoulder press machine','Machine','Shoulders','Triceps','db-press,ohp'],
 ['arnold','Arnold press','Dumbbells','Shoulders','Triceps','db-press,ohp'],
 ['lat-raise','Lateral raise','Dumbbells','Shoulders','','cable-lat,machine-lat'],
@@ -259,11 +260,11 @@ const RAW=[
 ['face-pull','Face pull','Cable','Shoulders','Back','rear-fly,reverse-pec'],
 ['rear-fly','Rear delt fly','Dumbbells','Shoulders','Back','face-pull,reverse-pec'],
 ['reverse-pec','Reverse pec deck','Machine','Shoulders','Back','rear-fly,face-pull'],
-['bb-curl','Barbell curl','Barbell','Biceps','Forearms','db-curl,cable-curl,ez-curl'],
+['bb-curl','Barbell bicep curl','Barbell','Biceps','Forearms','db-curl,cable-curl,ez-curl'],
 ['ez-curl','EZ-bar curl','EZ bar','Biceps','Forearms','bb-curl,db-curl,cable-curl'],
-['db-curl','Dumbbell curl','Dumbbells','Biceps','Forearms','bb-curl,cable-curl,hammer'],
+['db-curl','Dumbbell bicep curl','Dumbbells','Biceps','Forearms','bb-curl,cable-curl,hammer'],
 ['hammer','Hammer curl','Dumbbells','Biceps,Forearms','','db-curl,cable-curl'],
-['cable-curl','Cable curl','Cable','Biceps','Forearms','db-curl,bb-curl'],
+['cable-curl','Cable bicep curl','Cable','Biceps','Forearms','db-curl,bb-curl'],
 ['preacher','Preacher curl','Machine','Biceps','','cable-curl,db-curl'],
 ['pushdown','Triceps pushdown','Cable','Triceps','','skull,oh-ext,close-grip,dips'],
 ['skull','Skull crusher','EZ bar','Triceps','','pushdown,oh-ext,close-grip'],
@@ -275,7 +276,15 @@ const RAW=[
 ['hlr','Hanging leg raise','Bodyweight','Core','Forearms','cable-crunch,ab-wheel'],
 ['cable-crunch','Cable crunch','Cable','Core','','hlr,ab-wheel'],
 ['farmer',"Farmer's carry",'Dumbbells','Forearms,Core','Back','shrug,dead-hang'],
-['dead-hang','Dead hang','Bodyweight','Forearms','Back,Shoulders','farmer']];
+['dead-hang','Dead hang','Bodyweight','Forearms','Back,Shoulders','farmer'],
+['abduction','Hip abduction machine','Machine','Glutes','','cable-abduction,banded-walk'],
+['cable-abduction','Cable hip abduction','Cable','Glutes','','abduction,banded-walk'],
+['banded-walk','Banded lateral walk','Band','Glutes','Quads','abduction,cable-abduction'],
+['adduction','Hip adduction machine','Machine','Adductors','','cable-adduction,sumo'],
+['cable-adduction','Cable hip adduction','Cable','Adductors','','adduction,sumo'],
+['back-ext-glute','Back extension (glute bias)','Machine','Glutes,Hamstrings','Back','hip-thrust,b-thrust,rdl,cable-kick'],
+['back-ext','Back extension','Machine','Back,Hamstrings','Glutes','back-ext-glute,rdl,db-rdl']];
+const ALIAS={'leg-curl':'hamstring curl','seated-curl':'hamstring curl','db-press':'shoulder press','standing-db-press':'shoulder press','ohp':'shoulder press military press','abduction':'abductor glute med outer thigh','cable-abduction':'abductor glute med','banded-walk':'abductor glute med band crab walk','adduction':'adductor inner thigh','cable-adduction':'adductor inner thigh','back-ext-glute':'hyperextension 45 degree glute bias extension','back-ext':'hyperextension','pullup':'chin up','assist-pullup':'chin up','lat-pulldown':'pull down lats','b-thrust':'single leg hip thrust','bss':'split squat rear foot elevated','rdl':'rdl stiff leg','db-rdl':'rdl','pushdown':'tricep rope','skull':'lying tricep extension','oh-ext':'tricep','lat-raise':'side raise','cable-lat':'side raise','face-pull':'rear delt','rear-fly':'rear delt','leg-ext':'quad extension','pec-deck':'chest fly machine','dips':'dip','farmer':'farmers walk','hammer':'bicep','ez-curl':'bicep','preacher':'bicep','calf-raise':'calves','seated-calf':'calves','hip-thrust':'glute bridge'};
 const sp=s=>s?s.split(','):[];
 const LIB={};RAW.forEach(([id,n,eq,p,s,a])=>LIB[id]={id,n,eq,p:sp(p),s:sp(s),a:sp(a)});
 
@@ -477,7 +486,14 @@ function drawChart(){
 }
 const ro=new ResizeObserver(()=>drawChart());
 const chips=(sel,a)=>`<button data-a="${a}" data-m="" aria-pressed="${!sel}">All</button>`+MUS.map(m=>`<button data-a="${a}" data-m="${m}" aria-pressed="${sel===m}">${m}</button>`).join('');
-const filt=(q,m)=>all().filter(e=>(!m||e.p.includes(m)||e.s.includes(m))&&(!q||(e.n+' '+e.eq).toLowerCase().includes(q.toLowerCase())));
+const SYN={dumbell:'dumbbell',dumbel:'dumbbell',dumbells:'dumbbell',db:'dumbbell',bb:'barbell',delt:'shoulder',delts:'shoulder',hammy:'hamstring',hammies:'hamstring',quad:'quads',abs:'core',ab:'core',glut:'glute',pec:'chest',pecs:'chest',traps:'shrug'};
+const nrm=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,'');
+const STOP=new Set(['with','the','a','an','and','on','using','of','for','to','in','my']);
+const qwords=q=>String(q).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w&&!STOP.has(w)).map(w=>SYN[w]||w).map(w=>w.length>=3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w);
+const toks=t=>{const a=String(t).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),o=[...a];for(let i=0;i<a.length-1;i++){o.push(a[i]+a[i+1]);if(i<a.length-2)o.push(a[i]+a[i+1]+a[i+2])}return o};
+const matches=(q,text)=>{const ws=qwords(q),T=toks(text);return ws.every(w=>T.some(t=>t.startsWith(w)))};
+const filt=(q,m)=>{const ws=qwords(q);return all().filter(e=>(!m||e.p.includes(m)||e.s.includes(m))&&(!ws.length||matches(q,[e.n,e.eq,...e.p,...e.s,ALIAS[e.id]||''].join(' '))))
+  .map(e=>{const T=toks(e.n);return[e,ws.filter(w=>T.some(t=>t.startsWith(w))).length]}).sort((a,b)=>b[1]-a[1]||a[0].n.localeCompare(b[0].n)).map(z=>z[0])};
 function libList(){
   const l=filt(lq,lm),w=cur();
   return l.map(e=>`<details class="li"><summary><strong>${esc(e.n)}</strong><div class="meta"><span class="eq">${esc(e.eq)}</span>${tags(e)}</div></summary><div>
@@ -497,7 +513,7 @@ function vLib(){
 }
 function pwList(){
   const cp=weekPlan(monOf(today())),q=pq.toLowerCase(),ps=plans().sort((a,b)=>(b.id===cp)-(a.id===cp));
-  const out=ps.map(p=>{const xs=p.workouts.filter(x=>x.exs.length&&(!q||(x.name+' '+p.name+' '+exNames(x.exs).join(' ')).toLowerCase().includes(q)));
+  const out=ps.map(p=>{const xs=p.workouts.filter(x=>x.exs.length&&(!q||matches(q,x.name+' '+p.name+' '+exNames(x.exs).join(' '))));
     return xs.length?`<p class="hint" style="margin:12px 0 6px;font-weight:600">${esc(p.name)}${p.id===cp?' · this week':''}</p>`+xs.map(x=>`<button class="pick" data-a="addpw" data-p="${esc(p.id)}" data-w="${esc(x.id)}"><span><strong>${esc(x.name)}</strong><span class="ex" style="display:block;font-size:13px;color:var(--mute);margin-top:2px">${esc(exNames(x.exs).join(', '))}</span></span><b aria-hidden="true">+</b></button>`).join(''):''}).join('');
   return out||'<p class="hint">No saved workouts match. Create one from the Today tab or in Plan.</p>';
 }
@@ -634,3 +650,4 @@ hot?.ready?.(d=>{if(d?.tab){tab=d.tab;lm=d.lm||'';lq=d.lq||'';render()}});
 </script>
 </body>
 </html>
+
